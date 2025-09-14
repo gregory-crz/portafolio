@@ -49,14 +49,8 @@
       .avatar {
         width: 100px;
         height: 100px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #1f2937, #111827);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 28px;
-        color: var(--accent);
+        border-radius: 50%; /* círculo perfecto */
+        object-fit: cover;
         box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
       }
       h1 {
@@ -118,6 +112,41 @@
         font-size: 13px;
       }
 
+      /* Foro */
+      .forum {
+        margin-top: 24px;
+      }
+      .forum-form textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        background: rgba(255, 255, 255, 0.05);
+        color: #e6eef6;
+        resize: none;
+        margin-bottom: 8px;
+      }
+      .forum-form button {
+        padding: 8px 14px;
+        border: none;
+        border-radius: 6px;
+        background: var(--accent);
+        color: #0f1724;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .forum-messages {
+        margin-top: 14px;
+      }
+      .message {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
       /* responsive */
       @media (max-width: 880px) {
         .grid {
@@ -126,7 +155,6 @@
         .avatar {
           width: 84px;
           height: 84px;
-          font-size: 22px;
         }
         .container {
           padding: 16px;
@@ -137,7 +165,8 @@
   <body>
     <main class="container">
       <header>
-        <div class="avatar">GC</div>
+        <!-- Avatar con imagen -->
+        <img src="img/fotoG.jpeg" alt="Foto de Gregory Cortez" class="avatar" />
         <div>
           <h1>Gregory Cortez</h1>
           <p class="lead">
@@ -232,6 +261,21 @@
             y construir un portafolio que muestre soluciones reales y
             documentación clara.
           </p>
+
+          <!-- Foro -->
+          <div class="forum">
+            <h3 class="section-title">Foro</h3>
+            <form class="forum-form" id="forumForm">
+              <textarea
+                id="messageInput"
+                rows="3"
+                placeholder="Escribe tu mensaje..."
+                required
+              ></textarea>
+              <button type="submit">Publicar</button>
+            </form>
+            <div class="forum-messages" id="forumMessages"></div>
+          </div>
         </section>
 
         <aside class="card" style="height: fit-content">
@@ -244,7 +288,7 @@
               >
                 <div>
                   Email:
-                  <a href="mailto:tu-email@ejemplo.com"
+                  <a href="mailto:gregory.rcz@gmail.com"
                     >gregory.rcz@gmail.com</a
                   >
                 </div>
@@ -300,7 +344,6 @@
 
             <div>
               <h3 class="section-title"></h3>
-              <!-- descargar CV -->
               <div style="margin-top: 8px">
                 <a
                   href="#"
@@ -320,5 +363,23 @@
 
       <footer>Hecho por Gregory Cortez.</footer>
     </main>
+
+    <script>
+      const form = document.getElementById("forumForm");
+      const input = document.getElementById("messageInput");
+      const messages = document.getElementById("forumMessages");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (text) {
+          const msg = document.createElement("div");
+          msg.classList.add("message");
+          msg.textContent = text;
+          messages.prepend(msg);
+          input.value = "";
+        }
+      });
+    </script>
   </body>
 </html>
